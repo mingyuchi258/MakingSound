@@ -7,17 +7,26 @@ Train train;
 
 //declare a SoundFile
 SoundFile whistle;
+Soundfile ding;
 
+float timerLength=50;
+float timerValue=30;
 void setup() {
   size(400, 400);
   //load the sound effect from the data folder
   whistle = new SoundFile(this, "train-whistle.wav");
+  ding = new SoundFile(this, "pling.wav");
 
   train = new Train(random(100, 300), random(0.5, 2));
+   background(255);
 }
 
 void draw() {
-  background(255);
+  timerValue += 1;
+  if(timerValue == timerLength){
+  timerValue = 0;
+  }
+ 
 
   train.update();
 }
